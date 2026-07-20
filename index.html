@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Колебания Пустоты | Фанфик</title>
+    <style>
+        /* === ГЛОБАЛЬНЫЙ СБРОС === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0807;
+            background-image: radial-gradient(ellipse at 30% 20%, #1f1512 0%, #090605 100%);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: #d1c4bb;
+            min-height: 100vh;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            line-height: 1.75;
+        }
+
+        .book {
+            max-width: 900px;
+            width: 100%;
+            background: #1a1310;
+            background: linear-gradient(165deg, #201814 0%, #130e0b 100%);
+            padding: 45px 40px;
+            border-radius: 36px;
+            box-shadow: 
+                0 30px 60px -10px rgba(0,0,0,0.95),
+                inset 0 0 0 1px #3d2c24,
+                inset 0 2px 4px rgba(200, 150, 100, 0.06);
+            border: 1px solid #3f2d25;
+            position: relative;
+        }
+
+        .book::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 30px;
+            right: 30px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #9c7e6a, transparent);
+            opacity: 0.25;
+        }
+
+        /* === ШАПКА === */
+        .header {
+            text-align: center;
+            padding-bottom: 28px;
+            border-bottom: 2px solid #2f1f19;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #ecdbce;
+            text-shadow: 0 0 30px rgba(180, 120, 80, 0.25);
+            letter-spacing: 1.5px;
+            font-family: 'Times New Roman', serif;
+            line-height: 1.2;
+        }
+
+        .header h1 small {
+            display: block;
+            font-size: 1rem;
+            font-weight: 300;
+            color: #9c7e6a;
+            letter-spacing: 6px;
+            margin-top: 6px;
+            text-transform: uppercase;
+            border-top: 1px dashed #3f2d25;
+            border-bottom: 1px dashed #3f2d25;
+            padding: 8px 0;
+            font-style: italic;
+        }
+
+        .header .genre {
+            margin-top: 12px;
+            color: #b59782;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            background: #1a110e;
+            display: inline-block;
+            padding: 6px 22px;
+            border-radius: 40px;
+            border: 1px solid #3f2d25;
+        }
+
+        /* === ПЕРСОНАЖИ === */
+        .characters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 18px;
+            background: #120c0a;
+            padding: 18px 20px;
+            border-radius: 60px;
+            margin-bottom: 28px;
+            border: 1px solid #2f1f19;
+        }
+
+        .char-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #cbb09b;
+            font-size: 0.9rem;
+            background: #1f1512;
+            padding: 5px 16px 5px 12px;
+            border-radius: 40px;
+            border: 1px solid #3d2a22;
+            transition: all 0.2s;
+        }
+
+        .char-item:hover {
+            background: #2f1f19;
+            border-color: #9c7e6a;
+            box-shadow: 0 0 20px rgba(156, 126, 106, 0.1);
+        }
+
+        .char-item .avatar {
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+
+        .char-item .name {
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .char-item .role {
+            font-size: 0.7rem;
+            color: #7a6458;
+            margin-left: 4px;
+        }
+
+        /* === АННОТАЦИЯ === */
+        .description {
+            background: #120c0a;
+            padding: 22px 28px;
+            border-radius: 20px;
+            border-left: 5px solid #9c7e6a;
+            margin-bottom: 35px;
+            font-style: italic;
+            color: #cfc0b5;
+            font-size: 1.05rem;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.4);
+        }
+
+        .description strong {
+            color: #e6d2bc;
+            font-style: normal;
+        }
+
+        /* === НАВИГАЦИЯ === */
+        .nav-chapters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 14px;
+            margin-bottom: 40px;
+            padding: 12px 10px;
+            background: #0f0a08;
+            border-radius: 50px;
+            border: 1px solid #2f1f19;
+        }
+
+        .nav-chapters a {
+            color: #b89a84;
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 6px 18px;
+            border-radius: 40px;
+            transition: all 0.25s;
+            border: 1px solid transparent;
+            font-weight: 400;
+        }
+
+        .nav-chapters a:hover {
+            background: #9c7e6a;
+            color: #0f0a08;
+            border-color: #9c7e6a;
+            transform: scale(1.04);
+            box-shadow: 0 0 30px rgba(156, 126, 106, 0.25);
+        }
+
+        .nav-chapters a.active {
+            background: #3d2a22;
+            color: #ecdbce;
+            border-color: #9c7e6a;
+            pointer-events: none;
+            box-shadow: inset 0 0 12px rgba(0,0,0,0.5);
+        }
+
+        /* === БЛОК ГЛАВЫ === */
+        .chapter {
+            display: block;
+            animation: fadeUp 0.5s ease;
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(16px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .chapter h2 {
+            font-size: 2.4rem;
+            font-weight: 400;
+            color: #ecdccc;
+            border-bottom: 2px solid #3d2a22;
+            padding-bottom: 10px;
+            margin-bottom: 28px;
+            font-family: 'Times New Roman', serif;
+            letter-spacing: 1px;
+        }
+
+        .chapter-content p {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+            text-align: justify;
+            color: #dacfc6;
+        }
+
+        /* === СТИЛИ ДЛЯ РЕПЛИК ПЕРСОНАЖЕЙ === */
+        .chapter-content p .speaker {
+            font-weight: 700;
+            color: #e6c8b0;
+            display: inline-block;
+            min-width: 80px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Цвета для каждого персонажа в репликах */
+        .chapter-content p .speaker.max {
+            color: #b8d4e3;
+        }
+        .chapter-content p .speaker.kate {
+            color: #e8b4b8;
+        }
+        .chapter-content p .speaker.nikola {
+            color: #c5b38a;
+        }
+        .chapter-content p .speaker.roma {
+            color: #9fc7b0;
+        }
+        .chapter-content p .speaker.vojnov {
+            color: #c9b0a0;
+        }
+        .chapter-content p .speaker.pursuer {
+            color: #b0a8b8;
+        }
+        .chapter-content p .speaker.narrator {
+            color: #b59782;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .chapter-content p .speaker .avatar-inline {
+            font-size: 1.1rem;
+            margin-right: 4px;
+        }
+
+        /* Отступ для реплик (диалоги выделены) */
+        .chapter-content .dialogue {
+            margin-left: 0.5rem;
+            padding-left: 0.5rem;
+            border-left: 2px solid #3d2a22;
+        }
+
+        /* Первый абзац — без отступа, но с большой буквой */
+        .chapter-content p:first-of-type {
+            text-indent: 0;
+        }
+
+        .chapter-content p:first-of-type::first-letter {
+            font-size: 3.6rem;
+            float: left;
+            line-height: 0.9;
+            margin-right: 10px;
+            color: #b59782;
+            font-weight: bold;
+            text-shadow: 0 2px 12px rgba(180, 140, 100, 0.25);
+        }
+
+        .chapter-content p:first-of-type .speaker {
+            display: inline; /* чтобы большая буква не ломалась */
+        }
+
+        /* === ПОДВАЛ === */
+        .footer {
+            margin-top: 45px;
+            padding-top: 25px;
+            border-top: 1px solid #2f1f19;
+            text-align: center;
+            color: #6b584c;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+        }
+
+        .footer span {
+            color: #b59782;
+        }
+
+        /* === АДАПТИВ === */
+        @media (max-width: 650px) {
+            body { padding: 12px 6px; }
+            .book { padding: 20px 14px; border-radius: 24px; }
+            .header h1 { font-size: 2rem; }
+            .header h1 small { font-size: 0.75rem; letter-spacing: 3px; }
+            .characters { gap: 8px; padding: 12px 10px; border-radius: 30px; }
+            .char-item { font-size: 0.75rem; padding: 4px 12px 4px 8px; }
+            .char-item .avatar { font-size: 1.2rem; }
+            .nav-chapters { gap: 6px; padding: 10px 6px; border-radius: 30px; }
+            .nav-chapters a { font-size: 0.8rem; padding: 4px 12px; }
+            .chapter h2 { font-size: 1.6rem; }
+            .chapter-content p { font-size: 1rem; }
+            .chapter-content p:first-of-type::first-letter { font-size: 2.6rem; }
+            .description { font-size: 0.95rem; padding: 16px; }
+            .chapter-content p .speaker { min-width: 60px; font-size: 0.9rem; }
+        }
+
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+
+<div class="book">
+
+    <!-- ШАПКА -->
+    <div class="header">
+        <h1>
+            «КОЛЕБАНИЯ ПУСТОТЫ»
+            <small>Хроники одной коммуналки</small>
+        </h1>
+        <div class="genre">Абсурдная драмеди · Романтика · Чёрный юмор · Эротика</div>
+    </div>
+
+    <!-- ПЕРСОНАЖИ -->
+    <div class="characters">
+        <div class="char-item"><span class="avatar">😼</span><span class="name">Макс</span><span class="role">(The_MagMax)</span></div>
+        <div class="char-item"><span class="avatar">🐈‍⬛</span><span class="name">Катя</span><span class="role">(Гуль)</span></div>
+        <div class="char-item"><span class="avatar">⚡</span><span class="name">Никола</span><span class="role">(Тесла)</span></div>
+        <div class="char-item"><span class="avatar">🕶️</span><span class="name">Рома</span><span class="role">(Blixer Time)</span></div>
+        <div class="char-item"><span class="avatar">👑</span><span class="name">Войнов</span><span class="role">(Voinov)</span></div>
+        <div class="char-item"><span class="avatar">🦭</span><span class="name">Преследователь</span><span class="role">(Pursuer)</span></div>
+    </div>
+
+    <!-- АННОТАЦИЯ -->
+    <div class="description">
+        <strong>📖 О чём это:</strong> Коммуналка, где пахнет сыростью, отчаянием и жареными мухами. Здесь живут философ-убийца, дерзкий саркастичный парень, хаотичная девушка-гуль, тихий организатор, уставший владелец и молчаливый наблюдатель с тюленями. 
+        Они чужие друг другу, но именно это делает их семьёй. Вас ждут мухи, масло, фанфики, откровенные сцены и много-много чёрного юмора. 
+        <strong>Добро пожаловать в пустоту.</strong>
+    </div>
+
+    <!-- НАВИГАЦИЯ -->
+    <div class="nav-chapters">
+        <a href="#ch1" class="active">Гл.1</a>
+        <a href="#ch2">Гл.2</a>
+        <a href="#ch3">Гл.3</a>
+        <a href="#ch4">Гл.4</a>
+        <a href="#ch5">Гл.5</a>
+        <a href="#ch6">Гл.6</a>
+        <a href="#ch7">Гл.7</a>
+        <a href="#ch8">Гл.8</a>
+        <a href="#ch9">Гл.9</a>
+    </div>
+
+    <!-- ====== ГЛАВА 1 ====== -->
+    <div id="ch1" class="chapter">
+        <h2>Глава 1. КАК ВСЁ НАЧАЛОСЬ, ИЛИ «КТО ТУТ ГУЛЬ?»</h2>
+        <div class="chapter-content">
+            <p><span class="speaker narrator">Рассказчик:</span> Квартира Николая пахла сыростью, старыми книгами и отчаянием. Мухи — его вечные спутники — кружили под потолком, садились на стол, на грязные чашки, на немытую посуду. Никола сидел в центре комнаты, сжимая в руке мухобойку, и смотрел на них с ненавистью.</p>
+            <p><span class="speaker nikola">Никола:</span> — Я убью вас всех, — прошептал он. — Снова.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> В дверь постучали. Открыл. На пороге стоял Макс — взлохмаченный, в старой футболке, с банкой холодного чая в руке.</p>
+            <p><span class="speaker max">Макс:</span> — О, Никола. Опять мух ловишь? — он усмехнулся.</p>
+            <p><span class="speaker nikola">Никола:</span> — Они не дают мне жить, — ответил Никола, не отрывая взгляда от потолка. — Они мой личный ад.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Макс прошёл внутрь и плюхнулся на диван.</p>
+            <p><span class="speaker max">Макс:</span> — Слушай, тут такое дело... Я познакомился с одной девушкой. В интернете. Она странная. Называет себя гулем. Говорит, что может кусаться. И что она любит фембоев.</p>
+            <p><span class="speaker nikola">Никола:</span> — Ты серьёзно?</p>
+            <p><span class="speaker max">Макс:</span> — Абсолютно, — Макс пожал плечами. — Она какая-то... хаотичная. Мне это нравится.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Никола вздохнул и опустил мухобойку.</p>
+            <p><span class="speaker nikola">Никола:</span> — Приводи. Если она убьёт хотя бы одну муху, она станет моим лучшим другом.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Через два часа Катя уже стояла в комнате Николая. Она была в длинной чёрной юбке, волосы разметались по плечам. В руке она держала всё ту же банку колы.</p>
+            <p><span class="speaker kate">Катя:</span> — Ну, — она огляделась. — У тебя тут, конечно... стильно. Мухи — это такой эксклюзивный декор?</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Никола хмыкнул. Макс засмеялся. А Катя вдруг резко взмахнула мухобойкой — и одна из мух рухнула на пол.</p>
+            <p><span class="speaker nikola">Никола:</span> — Блядь, — прошептал Никола. — Ты... ты богиня.</p>
+            <p><span class="speaker kate">Катя:</span> — Я знаю, — улыбнулась Катя.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Они сели на кухне. Никола разлил чай по грязным кружкам. Катя села на подоконник, как делала всегда, и посмотрела на Макса.</p>
+            <p><span class="speaker kate">Катя:</span> — Почему ты привёл меня именно сюда? — спросила она.</p>
+            <p><span class="speaker max">Макс:</span> — Потому что здесь можно быть собой, — ответил Макс. — У нас тут не любят притворяться. Мы всё равно все странные.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Катя опустила взгляд. Её пальцы нервно сжимали банку с колой. Она хотела сказать что-то важное, но не знала, как начать. И тогда она просто сказала:</p>
+            <p><span class="speaker kate">Катя:</span> — Кусь.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Макс улыбнулся. Никола сделал вид, что не расслышал. Но в его глазах промелькнула искра.</p>
+        </div>
+    </div>
+
+    <!-- ====== ГЛАВА 2 ====== -->
+    <div id="ch2" class="chapter" style="display: none;">
+        <h2>Глава 2. ВЛАДЕЛЕЦ И СОВЛАДЕЛЕЦ</h2>
+        <div class="chapter-content">
+            <p><span class="speaker narrator">Рассказчик:</span> Через день у Николая собралась вся компания. В дверях появился Войнов — высокий, в черной куртке, с вечным взглядом человека, который всё видит и всё знает. Рядом с ним стоял Рома — тихий, но с хитринкой в глазах.</p>
+            <p><span class="speaker max">Макс:</span> — О, владелец пришёл, — хмыкнул Макс. — Что, решил проверить свой гадюшник?</p>
+            <p><span class="speaker vojnov">Войнов:</span> — Я решил проверить, не разнесли ли вы тут всё к чертям, — спокойно ответил Войнов, не повышая голоса. — Рома, проверь, сколько здесь мух. Если больше десяти — увольняй всех к чертям.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Рома, не произнося ни слова, окинул взглядом комнату. Затем повернулся к Войнову:</p>
+            <p><span class="speaker roma">Рома:</span> — Шесть. Можно не увольнять.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Никола выдохнул с облегчением. Все засмеялись. Даже Катя, которая в этот момент сидела на том же подоконнике и нервно болтала ногой.</p>
+            <p><span class="speaker vojnov">Войнов:</span> — Слушай, — обратился к ней Войнов. — Ты та самая? Гуль?</p>
+            <p><span class="speaker kate">Катя:</span> — Настоящий гуль, — с вызовом ответила Катя. — А что?</p>
+            <p><span class="speaker vojnov">Войнов:</span> — Ничего, — он улыбнулся. — Просто смотри, если ты укусишь кого-то из моих людей, я тебя отсюда выкину.</p>
+            <p><span class="speaker kate">Катя:</span> — А если я укушу тебя? — парировала она.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> В комнате повисла тишина. Но Войнов не разозлился. Он просто посмотрел на неё с интересом.</p>
+            <p><span class="speaker vojnov">Войнов:</span> — Рискни, — сказал он.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> И Катя, не раздумывая, спрыгнула с подоконника, подошла к Войнову и укусила его за руку. Не сильно, но ощутимо.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Все замерли. Войнов удивлённо посмотрел на след от укуса, затем поднял взгляд на Катю.</p>
+            <p><span class="speaker vojnov">Войнов:</span> — У тебя есть характер, — произнёс он. — Мне это нравится. Рома, запомни. Она может остаться.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Рома молча кивнул. Катя победно улыбнулась Максу. Макс почувствовал, как внутри разливается тепло. Ему нравилась её смелость.</p>
+        </div>
+    </div>
+
+    <!-- ====== ГЛАВА 3 ====== -->
+    <div id="ch3" class="chapter" style="display: none;">
+        <h2>Глава 3. МУХИ, ФАНФИКИ И НЕПРАВИЛЬНЫЕ ФЕТИШИ</h2>
+        <div class="chapter-content">
+            <p><span class="speaker narrator">Рассказчик:</span> Прошла неделя. Дружба в коллективе набирала обороты. Но у каждого была своя странность.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Никола продолжал войну с мухами. Он сидел на кухне с мухобойкой, напевая себе под нос:</p>
+            <p><span class="speaker nikola">Никола:</span> — Баю-баюшки-баю... — и очередная муха падала замертво.</p>
+            <p><span class="speaker max">Макс:</span> — Это какой-то культ, — заметил Макс, наблюдая за ним из дверного проёма.</p>
+            <p><span class="speaker nikola">Никола:</span> — Это искусство, — обиженно ответил Никола. — Не твоего ума.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Катя тихо засмеялась. Она сидела на полу, обложенная подушками, и что-то рисовала в блокноте.</p>
+            <p><span class="speaker max">Макс:</span> — Что ты там рисуешь? — поинтересовался Макс, подходя ближе.</p>
+            <p><span class="speaker kate">Катя:</span> — Фанфик, — она подняла на него глаза. — Про нас. Про всех. Но с откровенными сценами.</p>
+            <p><span class="speaker max">Макс:</span> — Ты серьёзно?</p>
+            <p><span class="speaker kate">Катя:</span> — Абсолютно, — она улыбнулась. — Это моя терапия. И да, там есть сцена с маслом и борцами.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Никола, который в этот момент подносил мухобойку к очередной жертве, замер.</p>
+            <p><span class="speaker nikola">Никола:</span> — С маслом? И с борцами?</p>
+            <p><span class="speaker kate">Катя:</span> — Да, — с вызовом ответила Катя. — А что? Тебе не нравится, Никола? Ты же сам говорил, что любишь эстетику.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Никола покраснел и промямлил что-то невнятное. Макс засмеялся так, что чуть не упал.</p>
+            <p><span class="speaker max">Макс:</span> — Ты убиваешь меня, Катя. Буквально.</p>
+        </div>
+    </div>
+
+    <!-- ====== ГЛАВА 4 ====== -->
+    <div id="ch4" class="chapter" style="display: none;">
+        <h2>Глава 4. НОЧЬ, КОТОРАЯ ВСЁ ИЗМЕНИЛА</h2>
+        <div class="chapter-content">
+            <p><span class="speaker narrator">Рассказчик:</span> Вечер перешёл в ночь. Все разошлись по комнатам. В доме Николая было много комнат, поэтому у каждого было своё место. Макс и Катя остались в одной комнате. Она лежала на полу, укрытая пледом, и смотрела в потолок.</p>
+            <p><span class="speaker kate">Катя:</span> — Макс, — позвала она тихо.</p>
+            <p><span class="speaker max">Макс:</span> — М?</p>
+            <p><span class="speaker kate">Катя:</span> — Ты когда-нибудь чувствовал, что тебя никто не замечает?</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Макс сел. Он посмотрел на неё. В темноте её глаза блестели, как у кошки.</p>
+            <p><span class="speaker max">Макс:</span> — Да, — признался он. — Постоянно.</p>
+            <p><span class="speaker kate">Катя:</span> — А я чувствую, — она перевернулась на бок, чтобы видеть его. — Я такая. Я всегда ищу внимания, но боюсь, что его не дадут. И тогда я начинаю кусаться.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Макс подошёл к ней, прилёг рядом и взял её за руку.</p>
+            <p><span class="speaker max">Макс:</span> — Ты не должна бояться, — сказал он. — Я вижу тебя. Все мы тебя видим. Ты настоящая, Катя. И это круто.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Она улыбнулась, придвинулась ближе и уткнулась носом в его плечо.</p>
+            <p><span class="speaker kate">Катя:</span> — Я люблю тебя, Макс.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Он замер. Не ожидал.</p>
+            <p><span class="speaker max">Макс:</span> — Я тоже, — ответил он. — Наверное.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Она подняла голову, вглядываясь в его лицо.</p>
+            <p><span class="speaker kate">Катя:</span> — Наверное?</p>
+            <p><span class="speaker max">Макс:</span> — Я знаю, что люблю, — сказал он тихо. — Просто боюсь говорить.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Она, не говоря ни слова, притянула его к себе и поцеловала. Целовала так, что у него закружилась голова. Их руки начали блуждать друг по другу. Сначала медленно, потом смелее. Макс расстегнул пуговицы её рубашки, скользнул ладонью по животу ниже, к бёдрам, чувствуя, как она выгибается навстречу.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Она откинула голову назад, позволяя ему целовать её шею, плечи. Она стонала, но тихо, чтобы никто не услышал. Он помог ей избавиться от одежды и начал целовать её тело, спускаясь всё ниже, оставляя влажные следы.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Она вцепилась в его волосы, подаваясь вперёд. Он вошёл в неё медленно, давая ей привыкнуть, затем ускорился. Их движения совпадали. Комната наполнилась звуками — дыханием, шепотом и её приглушёнными стонами, когда он вошёл в неё так глубоко, что она потеряла контроль.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Их кульминация была неистовой, почти звериной, но потом они просто лежали, прижимаясь друг к другу, и молчали.</p>
+            <p><span class="speaker kate">Катя:</span> — Это было... это было безумно, — прошептала она.</p>
+            <p><span class="speaker max">Макс:</span> — Второй раунд? — усмехнулся он.</p>
+            <p><span class="speaker kate">Катя:</span> — Только если у тебя есть масло.</p>
+        </div>
+    </div>
+
+    <!-- ====== ГЛАВА 5 ====== -->
+    <div id="ch5" class="chapter" style="display: none;">
+        <h2>Глава 5. УТРО ПОСЛЕ</h2>
+        <div class="chapter-content">
+            <p><span class="speaker narrator">Рассказчик:</span> Утро встретило их ярким солнечным светом. На кухне уже сидел Никола и пил кофе. Он выглядел уставшим, но счастливым.</p>
+            <p><span class="speaker nikola">Никола:</span> — Мух сегодня меньше, — сообщил он, когда Макс и Катя вошли на кухню. — Наверное, вы их спугнули.</p>
+            <p><span class="speaker max">Макс:</span> — Мы их перетрахали, — пошутил Макс.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Никола поперхнулся кофе. Катя засмеялась.</p>
+            <p><span class="speaker kate">Катя:</span> — Макс, ты ужасен.</p>
+            <p><span class="speaker max">Макс:</span> — Я знаю.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Рома и Войнов пришли чуть позже. Войнов был, как всегда, в своей куртке. Рома нёс с собой пачку печенья.</p>
+            <p><span class="speaker vojnov">Войнов:</span> — Совладелец, — обратился Войнов к Роме, — сделай так, чтобы мух больше не было. Это приказ.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Рома серьёзно кивнул и сказал:</p>
+            <p><span class="speaker roma">Рома:</span> — Уже думаю над этим.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Все засмеялись. Даже Катя.</p>
+        </div>
+    </div>
+
+    <!-- ====== ГЛАВА 6 ====== -->
+    <div id="ch6" class="chapter" style="display: none;">
+        <h2>Глава 6. МАСЛЯНАЯ БИТВА</h2>
+        <div class="chapter-content">
+            <p><span class="speaker narrator">Рассказчик:</span> Следующий вечер стал легендарным. Рома принес бутылку подсолнечного масла и предложил устроить «эстетический вечер». Никола, который всё ещё переживал из-за своих мух, скептически посмотрел на масло.</p>
+            <p><span class="speaker nikola">Никола:</span> — Это что за хуйня?</p>
+            <p><span class="speaker kate">Катя:</span> — Это искусство, — ответила Катя, выхватывая бутылку. — Я покажу.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Она вылила немного масла на свои руки и начала медленно натирать ими плечи. Затем подошла к Максу и провела влажными ладонями по его груди.</p>
+            <p><span class="speaker max">Макс:</span> — Ты что творишь? — прошептал он.</p>
+            <p><span class="speaker kate">Катя:</span> — Учу тебя быть искусством, — ответила она.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Никола, не выдержав, ушёл на кухню ловить мух. Войнов просто сидел в кресле и наблюдал за этим с ироничной улыбкой. Рома стоял у двери, и выражение его лица было сложным: что-то между восхищением и замешательством.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Катя медленно раздела Макса до пояса, втирая масло в его кожу, и он наслаждался каждым моментом. Она целовала его, оставляя жирные следы на его лице.</p>
+            <p><span class="speaker kate">Катя:</span> — Теперь ты мой, — улыбнулась она.</p>
+            <p><span class="speaker max">Макс:</span> — Ты ненормальная.</p>
+            <p><span class="speaker kate">Катя:</span> — Я гуль, — поправила она. — Это моя природа.</p>
+        </div>
+    </div>
+
+    <!-- ====== ГЛАВА 7 ====== -->
+    <div id="ch7" class="chapter" style="display: none;">
+        <h2>Глава 7. ПРИЗНАНИЕ</h2>
+        <div class="chapter-content">
+            <p><span class="speaker narrator">Рассказчик:</span> Прошло две недели. Катя переехала к Максу. Она принесла с собой свой блокнот, в котором писала фанфики, и бесконечную банку с колой. Макс попросил её прочитать ему один из её текстов. Она согласилась, но предупредила:</p>
+            <p><span class="speaker kate">Катя:</span> — Там есть сцены, которые могут тебя смутить.</p>
+            <p><span class="speaker max">Макс:</span> — Меня уже ничто не смущает, — ответил он.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Она начала читать вслух:</p>
+            <p><span class="speaker kate">Катя:</span> — «Он подошёл к ней в темноте, чувствуя запах масла и пыли. Его руки скользили по её телу, оставляя влажные следы. Она застонала, когда он вошёл в неё, и комната взорвалась звуками ночи...»</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Макс покраснел.</p>
+            <p><span class="speaker max">Макс:</span> — Это про нас?</p>
+            <p><span class="speaker kate">Катя:</span> — Нет, это про фембоев, — засмеялась она. — Я шучу. Конечно, про нас. Кто ещё заслуживает такого шедевра?</p>
+        </div>
+    </div>
+
+    <!-- ====== ГЛАВА 8 ====== -->
+    <div id="ch8" class="chapter" style="display: none;">
+        <h2>Глава 8. КОГДА ВСЁ ПОХУЙ</h2>
+        <div class="chapter-content">
+            <p><span class="speaker narrator">Рассказчик:</span> Войнов вызвал всех на общий сбор. Сказал, что устал от хаоса и хочет порядка. Рома согласился. Никола стоял с мухобойкой и нервно теребил её в руках.</p>
+            <p><span class="speaker nikola">Никола:</span> — Я просто хочу жить без мух, — вздохнул он.</p>
+            <p><span class="speaker vojnov">Войнов:</span> — Это понятно, — ответил Войнов, — но сначала давайте решим, кто у нас кто.</p>
+            <p><span class="speaker kate">Катя:</span> — Я гуль, — сказала Катя.</p>
+            <p><span class="speaker max">Макс:</span> — А я Макс, — ответил он. — Твой фанат.</p>
+            <p><span class="speaker vojnov">Войнов:</span> — А я Войнов, — усмехнулся владелец. — Ваш повелитель.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Все засмеялись. Даже Преследователь, который сидел в углу и молчал.</p>
+        </div>
+    </div>
+
+    <!-- ====== ГЛАВА 9 ====== -->
+    <div id="ch9" class="chapter" style="display: none;">
+        <h2>Глава 9. ФИНАЛ: ВСЕМ ЛЮБВИ И МАСЛА</h2>
+        <div class="chapter-content">
+            <p><span class="speaker narrator">Рассказчик:</span> Они сидели на крыше Николая — все вместе. Внизу шумел город. Мухи больше не летали. Катя держала Макса за руку. Никола пил пиво и молчал. Войнов смотрел в ночное небо. Рома улыбался.</p>
+            <p><span class="speaker max">Макс:</span> — Мы справились, — сказал Макс.</p>
+            <p><span class="speaker kate">Катя:</span> — Справились с чем? — спросила Катя.</p>
+            <p><span class="speaker max">Макс:</span> — С тем, что мы все чужие друг другу, — ответил он. — Но теперь мы вместе.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> Она повернулась к нему и улыбнулась.</p>
+            <p><span class="speaker kate">Катя:</span> — Кусь.</p>
+            <p><span class="speaker narrator">Рассказчик:</span> И все засмеялись.</p>
+            <p style="text-align: center; font-style: italic; color: #9c7e6a; margin-top: 2rem;">КОНЕЦ.<br>НО НА САМОМ ДЕЛЕ — ТОЛЬКО НАЧАЛО.</p>
+        </div>
+    </div>
+
+    <!-- ПОДВАЛ -->
+    <div class="footer">
+        <span>✦</span> Читайте с маслом и без мух <span>✦</span><br>
+        Обновления: когда Гуль накусается
+    </div>
+
+</div>
+
+<!-- ====== НАВИГАЦИЯ (JS) ====== -->
+<script>
+    (function() {
+        const navLinks = document.querySelectorAll('.nav-chapters a');
+        const chapters = {
+            ch1: document.getElementById('ch1'),
+            ch2: document.getElementById('ch2'),
+            ch3: document.getElementById('ch3'),
+            ch4: document.getElementById('ch4'),
+            ch5: document.getElementById('ch5'),
+            ch6: document.getElementById('ch6'),
+            ch7: document.getElementById('ch7'),
+            ch8: document.getElementById('ch8'),
+            ch9: document.getElementById('ch9')
+        };
+
+        function showChapter(id) {
+            Object.keys(chapters).forEach(key => {
+                chapters[key].style.display = 'none';
+            });
+            if (chapters[id]) {
+                chapters[id].style.display = 'block';
+            }
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + id) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const id = this.getAttribute('href').substring(1);
+                showChapter(id);
+            });
+        });
+
+        window.addEventListener('load', function() {
+            Object.keys(chapters).forEach(key => {
+                chapters[key].style.display = (key === 'ch1') ? 'block' : 'none';
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#ch1') {
+                    link.classList.add('active');
+                }
+            });
+        });
+    })();
+</script>
+
+</body>
+</html>
